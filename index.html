@@ -26,7 +26,7 @@ if(!D||!Array.isArray(D.emp)||!Array.isArray(D.trip)||!D.emp.length){D={code:'',
 EMP.forEach((x,i)=>D.emp.push({id:'kar'+(i+1),code:'KAR-'+(i+1),name:x[0],post:x[1],level:x[2],kind:'कर्मचारी',addr:'बसबरिया, सर्लाही',rate:RATES[x[2]]}));
 JAN.forEach((x,i)=>D.emp.push({id:'jan'+(i+1),code:'JAN-'+(i+1),name:x[0],post:x[1],level:'',kind:'जनप्रतिनिधि',addr:'बसबरिया, सर्लाही',rate:REPS[x[1]]}));save()}
 function save(){localStorage.setItem('bhraman',JSON.stringify(D))}
-D.fy=D.fy||'२०८२।०८३';D.sig=Object.assign({er_n:'सुमित कुमार सिंह',er_p:'प्रशासन शाखा प्रमुख',ea_n:'जय किशोर साह',ea_p:'प्रमुख प्रशासकीय अधिकृत',rr_n:'-',rr_p:'-',ra_n:'राम सिंहासन राय',ra_p:'गाउँपालिका अध्यक्ष',c_n:'संजिव कुमार प्रसाद साह',c_p:'लेखा शाखा प्रमुख'},D.sig||{});
+D.fy=D.fy||'२०८३।०८४';D.sig=Object.assign({er_n:'सुमित कुमार सिंह',er_p:'प्रशासन शाखा प्रमुख',ea_n:'जय किशोर साह',ea_p:'प्रमुख प्रशासकीय अधिकृत',rr_n:'-',rr_p:'-',ra_n:'राम सिंहासन राय',ra_p:'गाउँपालिका अध्यक्ष',c_n:'संजिव कुमार प्रसाद साह',c_p:'लेखा शाखा प्रमुख'},D.sig||{});
 [['संजिव कुमार प्रसाद साह','लेखा अधिकृत','अधिकृत छैठौं'],['जय किशोर साह','प्रमुख प्रशासकीय अधिकृत','अधिकृत सातौं']].forEach(x=>{if(!D.emp.some(e=>e.name===x[0]))D.emp.push({id:'kar'+(D.emp.filter(e=>e.kind==='कर्मचारी').length+1),code:'KAR-'+(D.emp.filter(e=>e.kind==='कर्मचारी').length+1),name:x[0],post:x[1],level:x[2],kind:'कर्मचारी',addr:'बसबरिया, सर्लाही',rate:RATES[x[2]]})});save();
 const sigFor=e=>e.kind==='जनप्रतिनिधि'?{r:[D.sig.rr_n,D.sig.rr_p],a:[D.sig.ra_n,D.sig.ra_p]}:{r:[D.sig.er_n,D.sig.er_p],a:[D.sig.ea_n,D.sig.ea_p]};
 D.emp=D.emp.filter(e=>!['सुजित कुमार','श्याम प्रसाद','पुजा यादव','पूजा यादव'].some(n=>e.name.includes(n)));
